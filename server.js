@@ -42,11 +42,6 @@ const pool = mysql.createPool({
     database: process.env.DATABASE_NAME,
   })
 
-app.get('/api/estado', (req, res) => {
-  res.json({
-    mensagem: 'API ativa'
-  });
-});
 
 
   app.use((req, res, next)=>{
@@ -97,7 +92,14 @@ app.get('/api/estado', (req, res) => {
       next()
     }
 
-//| GET | `/api/filmes` | Listar todos os filmes | 200 |
+
+app.get('/api/estado', (req, res) => {
+  res.json({
+    mensagem: 'API ativa'
+  });
+});
+
+    //| GET | `/api/filmes` | Listar todos os filmes | 200 |
  
 app.get("/api/filmes", async (req,res) =>{
     const query = "SELECT * FROM filmes "
